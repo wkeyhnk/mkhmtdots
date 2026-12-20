@@ -83,9 +83,11 @@ pywalfox update   # после смены обоев
 | `Super+колесо` | переключение воркспейсов |
 | `XF86Audio*`, `XF86MonBrightness*` | громкость/микрофон, медиа-клавиши, яркость |
 
-## Скриншот
+## Скриншоты
 
-![Desktop Screenshot](.config/screen/image.png)
+![Desktop](screenshots/desktop-neon.jpg)
+
+![Original mkhmtdots](.config/screen/image.png)
 
 ## Управляемые каталоги
 
