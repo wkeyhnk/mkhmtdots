@@ -70,6 +70,7 @@ pywalfox update   # после смены обоев
 | `Super+V` | переключить floating |
 | `Super+E` | thunar |
 | `Super+P` | hyprshot `-m region` |
+| `Super+W` | пикер обоев (обычные и LIVE) |
 | `Super+M` | выход из Hyprland |
 | `Super+J` | togglesplit |
 | `Super+стрелки` | фокус |
@@ -85,7 +86,7 @@ pywalfox update   # после смены обоев
 
 ## Управляемые каталоги
 
-`btop`, `cava`, `fastfetch`, `hypr`, `keyboard`, `kitty`, `mako`, `matugen`, `nvim`, `quickshell`, `rofi`, `screen`, `wal`, `wallpapers`.
+`btop`, `cava`, `hypr`, `keyboard`, `kitty`, `mako`, `matugen`, `nvim`, `quickshell`, `rofi`, `screen`, `wal`, `wallpapers`.
 
 ## Upstream
 
