@@ -6,8 +6,7 @@ WAL_COLORS="${HOME}/.config/keyboard/matugen-colors-rgb"
 COLOR_INDEX=${1:-1}
 
 if [[ ! -f "$WAL_COLORS" ]]; then
-  echo "Файл не найден: $WAL_COLORS" >&2
-  exit 1
+  exit 0
 fi
 
 # color0 -> первая непустая строка, color1 -> вторая, и т.д.
@@ -15,12 +14,14 @@ TARGET_LINE=$((COLOR_INDEX + 1))
 COLOR=$(awk -v tgt="$TARGET_LINE" 'NF{c++; if(c==tgt){print; exit}}' "$WAL_COLORS")
 
 if [[ -z "$COLOR" ]]; then
-  echo "Не удалось получить color${COLOR_INDEX} из $WAL_COLORS" >&2
-  exit 1
+  exit 0
 fi
 
 # matugen выдаёт hex (rrggbb) — конвертируем в r,g,b
 HEX="${COLOR#\#}"
+if [[ ! "$HEX" =~ ^[0-9a-fA-F]{6}$ ]]; then
+  exit 0
+fi
 R=$((16#${HEX:0:2})); G=$((16#${HEX:2:2})); B=$((16#${HEX:4:2}))
 RGB="${R},${G},${B}"
 
@@ -33,10 +34,12 @@ if [[ -z "$CMD" ]]; then
   if [[ -x "${HOME}/.config/keyboard/legion-kb-rgb" ]]; then
     CMD="${HOME}/.config/keyboard/legion-kb-rgb"
   else
-    echo "legion-kb-rgb не найден в PATH и не найден ${HOME}/.config/keyboard/legion-kb-rgb" >&2
-    exit 1
+    # No keyboard backlight tool on this machine — nothing to do.
+    exit 0
   fi
 fi
 
-# Применяем
-"$CMD" set -e Static -c "$ARGS"
+# Применяем; отсутствие устройства или ошибка драйвера не должны ломать запуск.
+if ! "$CMD" set -e Static -c "$ARGS" >/dev/null 2>&1; then
+  exit 0
+fi

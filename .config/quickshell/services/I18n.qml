@@ -33,6 +33,10 @@ Singleton {
         "posLeft": "Left",
         "posRight": "Right",
         "wallpapers": "Wallpapers",
+        "staticWallpapers": "Wallpapers",
+        "liveWallpapers": "Live wallpapers",
+        "liveBadge": "LIVE",
+        "noLiveWallpapers": "No live wallpapers",
         "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     })
 
@@ -53,6 +57,10 @@ Singleton {
         "posLeft": "Слева",
         "posRight": "Справа",
         "wallpapers": "Обои",
+        "staticWallpapers": "Обои",
+        "liveWallpapers": "Живые обои",
+        "liveBadge": "LIVE",
+        "noLiveWallpapers": "Нет живых обоев",
         "weekdays": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
     })
 

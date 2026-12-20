@@ -93,6 +93,7 @@ PanelWindow {
                 StatusIcons { anchors.verticalCenter: parent.verticalCenter }
                 Tray { anchors.verticalCenter: parent.verticalCenter }
                 PositionPicker { anchors.verticalCenter: parent.verticalCenter }
+                WallpaperButton { anchors.verticalCenter: parent.verticalCenter }
             }
         }
     }
@@ -123,6 +124,7 @@ PanelWindow {
                 StatusIcons { anchors.horizontalCenter: parent.horizontalCenter }
                 Tray { anchors.horizontalCenter: parent.horizontalCenter }
                 PositionPicker { anchors.horizontalCenter: parent.horizontalCenter }
+                WallpaperButton { anchors.horizontalCenter: parent.horizontalCenter }
             }
         }
     }

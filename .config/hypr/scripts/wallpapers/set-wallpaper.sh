@@ -1,61 +1,62 @@
-#!/bin/bash
-set -eu
+#!/usr/bin/env bash
+# Pick a wallpaper (static image or live video) with rofi and apply it.
+set -u
 
-WALL_DIR="$HOME/.config/wallpapers"
-
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib.sh
+. "$SCRIPT_DIR/lib.sh"
 
 if [ ! -d "$WALL_DIR" ]; then
-    echo "Cannot find directory with wallpapers: $WALL_DIR"
+    echo "Cannot find directory with wallpapers: $WALL_DIR" >&2
+    exit 1
+fi
+if ! command -v rofi >/dev/null 2>&1; then
+    echo "rofi not installed" >&2
     exit 1
 fi
 
-FILE_LIST=$(find "$WALL_DIR" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.gif" \) -printf "%f\n")
+declare -A choices=()
+entries=()
 
-SELECTED_FILE=$(echo "$FILE_LIST" | rofi -dmenu -p "Select wallpaper")
-
-[ -z "$SELECTED_FILE" ] && exit 1
-
-WALL="$WALL_DIR/$SELECTED_FILE"
-echo "Setting wallpaper: $SELECTED_FILE"
-awww img --transition-type center --transition-step 90 "$WALL"
-echo "Wallpaper set successfully"
-
-# --- matugen: primary colour generator (quickshell, kitty, rofi, mako, hyprland) ---
-if command -v matugen >/dev/null 2>&1; then
-    echo "Generating matugen colors (scheme-content, dark)..."
-    matugen image "$WALL" --type scheme-content --mode dark --prefer saturation || echo "matugen failed"
-    hyprctl reload >/dev/null 2>&1 || true
-    # reload resets animations.lua → restore workspace slide direction set by quickshell
-    ws_style=$(cat "$HOME/.cache/quickshell-ws-anim" 2>/dev/null || echo slide)
-    hyprctl eval "hl.animation({ leaf = 'workspaces', enabled = true, speed = 5, bezier = 'wind', style = '$ws_style' })" >/dev/null 2>&1 || true
-    pkill -USR1 kitty 2>/dev/null || true   # live-reload kitty colors (re-reads include)
-    KEYBOARD_SCRIPT="$HOME/.config/keyboard/set-color-keyboard.sh"
-    [ -x "$KEYBOARD_SCRIPT" ] && bash "$KEYBOARD_SCRIPT" >/dev/null 2>&1 &   # keyboard backlight from matugen
-    echo "matugen applied"
-else
-    echo "matugen not installed, skipping"
-fi
-
-# --- pywal: optional, kept only for Firefox (pywalfox) and Discord ---
-if command -v wal >/dev/null 2>&1; then
-    echo "Applying pywal colors (firefox/discord)..."
-    wal -i "$WALL" -s -t
-    echo "Pywal applied successfully"
-    
-    
-    export PATH="$HOME/.local/bin:$PATH:/usr/local/bin"
-    
-    if command -v pywalfox >/dev/null 2>&1; then
-        echo "Updating pywalfox..."
-        pywalfox update &
-    else
-        echo "pywalfox not found in PATH"
+# Static wallpapers: top-level images only.
+while IFS= read -r -d '' file; do
+    name="${file##*/}"
+    label="$name"
+    # Avoid colliding with a live entry label.
+    if [ -n "${choices[$label]+x}" ]; then
+        label="$file"
     fi
-    
-    
-    wait
-    
-else
-    echo "Pywal not installed, skipping"
+    choices["$label"]="$file"
+    entries+=("$label")
+done < <(find "$WALL_DIR" -maxdepth 1 -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) \
+    -printf '%p\0' 2>/dev/null | sort -z)
+
+# Live wallpapers: video files in live/.
+if [ -d "$LIVE_DIR" ]; then
+    while IFS= read -r -d '' file; do
+        name="${file##*/}"
+        label="LIVE  live/$name"
+        choices["$label"]="$file"
+        entries+=("$label")
+    done < <(find "$LIVE_DIR" -maxdepth 1 -type f \
+        \( -iname '*.mp4' -o -iname '*.webm' -o -iname '*.mkv' -o -iname '*.mov' -o -iname '*.m4v' -o -iname '*.avi' \) \
+        -printf '%p\0' 2>/dev/null | sort -z)
 fi
-echo "All done!"
+
+if [ "${#entries[@]}" -eq 0 ]; then
+    echo "No wallpapers found in $WALL_DIR" >&2
+    exit 1
+fi
+
+selected="$(printf '%s\n' "${entries[@]}" | rofi -dmenu -i -p "Select wallpaper")" || true
+[ -n "$selected" ] || exit 1
+
+wall="${choices[$selected]:-}"
+if [ -z "$wall" ]; then
+    echo "Unknown selection: $selected" >&2
+    exit 1
+fi
+
+echo "Setting wallpaper: $selected"
+exec "$SCRIPT_DIR/set.sh" "$wall"

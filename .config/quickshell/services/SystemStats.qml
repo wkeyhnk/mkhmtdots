@@ -19,6 +19,20 @@ Singleton {
 
     property real _prevTotal: 0
     property real _prevIdle: 0
+    property string tempPath: "/sys/class/thermal/thermal_zone0/temp"
+
+    // ── Temperature sensor discovery (k10temp/coretemp/zenpower, else thermal zone)
+    Process {
+        id: tempSensorProc
+        running: true
+        command: ["sh", "-c", "for name in k10temp coretemp zenpower; do for d in /sys/class/hwmon/hwmon*; do read -r hname < \"$d/name\" 2>/dev/null || continue; if [ \"$hname\" = \"$name\" ] && [ -r \"$d/temp1_input\" ]; then echo \"$d/temp1_input\"; exit 0; fi; done; done; if [ -r /sys/class/thermal/thermal_zone0/temp ]; then echo /sys/class/thermal/thermal_zone0/temp; fi"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const p = text.trim();
+                if (p.length > 0) root.tempPath = p;
+            }
+        }
+    }
 
     Timer {
         interval: 2000
@@ -69,10 +83,11 @@ Singleton {
         }
     }
 
-    // ── Temperature ── first thermal zone (°milliC)
+    // ── Temperature ── detected hwmon sensor or thermal zone (°milliC)
     FileView {
         id: tempFile
-        path: "/sys/class/thermal/thermal_zone0/temp"
+        path: root.tempPath
+        onPathChanged: reload()
         onLoaded: {
             const v = parseInt(text());
             if (!isNaN(v)) root.temp = v / 1000;

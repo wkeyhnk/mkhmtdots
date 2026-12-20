@@ -1,0 +1,6 @@
+# Live wallpapers — credits
+
+- **voxel_landscape.mp4** — *Voxel Island at Golden Hour*. Original procedural voxel/Minecraft-style scene; generated with Python (NumPy/OpenCV) + ffmpeg, no third-party assets. License: original procedural work, no attribution required.
+- **ocean_waves.mp4** — *Aerial view of sand beach. Top view sea waves. Drone footage*. Author: Nature video, HD - 4K. Source: https://commons.wikimedia.org/wiki/File:Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm. License: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Changes: trimmed, 1920x1080 30 fps, seamless loop via 1.3 s crossfade, H.264, audio removed.
+- **night_sky.mp4** — *Stars Rise over La Silla*. Author: ESO/B. Tafreshi (credit: ESO). Source: https://commons.wikimedia.org/wiki/File:Stars_Rise_over_La_Silla.ogv. License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed to a 16 s loop, downscaled 4K to 1920x1080, 30 fps, light color grade, seamless loop via 1.5 s crossfade, H.264, audio removed.
+- **neon_grid.mp4** — *Neon Horizon*. Original procedural synthwave/neon-grid scene; generated with Python (NumPy/OpenCV) + ffmpeg, no third-party assets. License: original procedural work, no attribution required.

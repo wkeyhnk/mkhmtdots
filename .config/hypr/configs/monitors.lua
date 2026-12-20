@@ -1,2 +1,19 @@
-hl.monitor({ output = "eDP-1",    mode = "1920x1080@144", position = "0x0",    scale = 1 })
-hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60",  position = "1920x0", scale = 1 })
+-- Use monitors detected for this machine when available; otherwise fall back
+-- to Hyprland's preferred/auto settings.
+local home = os.getenv("HOME") or ""
+local generated = home .. "/.config/hypr/configs/monitors.generated.lua"
+local loaded = false
+local file = io.open(generated, "r")
+if file then
+    file:close()
+    local ok, err = pcall(dofile, generated)
+    if ok then
+        loaded = true
+    else
+        io.stderr:write("monitors.lua: failed to load " .. generated .. ": " .. tostring(err) .. "\n")
+    end
+end
+
+if not loaded then
+    hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+end

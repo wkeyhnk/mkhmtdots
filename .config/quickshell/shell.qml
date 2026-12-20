@@ -48,7 +48,7 @@ ShellRoot {
     // Dashboard (toggled via Super+D or clicking the clock).
     Dashboard {}
 
-    // Visual wallpaper picker (toggled via Super+W).
+    // Visual wallpaper picker (toggled via the WallpaperButton in the bar).
     WallpaperPicker {}
 
     // ── Bar position hotkeys (bound in Hyprland as quickshell:bar*) ──

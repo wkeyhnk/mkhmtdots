@@ -155,6 +155,17 @@ if [[ "$INSTALL_P10K" -eq 1 && -f "${SCRIPT_DIR}/.p10k.zsh" ]]; then
   copy_with_backup "${SCRIPT_DIR}/.p10k.zsh" "${HOME}/.p10k.zsh" ".p10k.zsh"
 fi
 
+# Detect this machine's GPU, encoders, monitors and temperature sensors and
+# generate the runtime Hyprland configs before any theme steps run.
+DETECT_HARDWARE_SCRIPT="${TARGET_CONFIG_DIR}/hypr/scripts/detect-hardware.sh"
+if [[ ! -f "$DETECT_HARDWARE_SCRIPT" ]]; then
+  DETECT_HARDWARE_SCRIPT="${SCRIPT_DIR}/.config/hypr/scripts/detect-hardware.sh"
+fi
+if [[ -f "$DETECT_HARDWARE_SCRIPT" ]]; then
+  log "Detecting hardware..."
+  bash "$DETECT_HARDWARE_SCRIPT" || log "Hardware detection skipped/failed (non-fatal)"
+fi
+
 # Generate matugen colours from a wallpaper so the freshly-installed configs
 # (kitty/rofi/mako/hyprland/quickshell/keyboard) are themed out of the box.
 if [[ "$GENERATE_THEME" -eq 1 && -x "${SCRIPT_DIR}/scripts/apply-matugen.sh" ]]; then
