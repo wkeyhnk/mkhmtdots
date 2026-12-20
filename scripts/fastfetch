@@ -1,0 +1,53 @@
+#!/bin/sh
+# Plain fastfetch, coloured from the current pywal palette.
+# The default layout and logo are kept; only colour flags are passed.
+WAL_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/wal"
+WAL_JSON="$WAL_DIR/colors.json"
+
+fg='#e0e0e0'
+accent='#7aa2f7'
+mid='#c0caf5'
+dim='#565f89'
+bright='#c0caf5'
+green='#9ece6a'
+yellow='#e0af68'
+red='#f7768e'
+
+if command -v jq >/dev/null 2>&1 && [ -r "$WAL_JSON" ]; then
+    palette="$(jq -r '[
+        (.special.foreground // .colors.color7 // "#e0e0e0"),
+        (.colors.color6 // .colors.color4 // "#7aa2f7"),
+        (.colors.color7 // .special.foreground // "#c0caf5"),
+        (.colors.color8 // .colors.color4 // "#565f89"),
+        (.colors.color15 // .colors.color7 // "#c0caf5"),
+        (.colors.color2 // .colors.color4 // "#9ece6a"),
+        (.colors.color3 // .special.foreground // "#e0af68"),
+        (.colors.color1 // .colors.color9 // "#f7768e")
+    ] | @tsv' "$WAL_JSON" 2>/dev/null || true)"
+    if [ -n "$palette" ]; then
+        IFS="$(printf '\t')" read -r p_fg p_accent p_mid p_dim p_bright p_green p_yellow p_red <<EOF
+$palette
+EOF
+        fg=${p_fg:-$fg}
+        accent=${p_accent:-$accent}
+        mid=${p_mid:-$mid}
+        dim=${p_dim:-$dim}
+        bright=${p_bright:-$bright}
+        green=${p_green:-$green}
+        yellow=${p_yellow:-$yellow}
+        red=${p_red:-$red}
+    fi
+fi
+
+exec /usr/bin/fastfetch \
+    --color-title "$fg" \
+    --color-keys "$accent" \
+    --color-output "$mid" \
+    --color-separator "$dim" \
+    --logo-color-1 "$accent" \
+    --logo-color-2 "$bright" \
+    --logo-color-3 "$mid" \
+    --percent-color-green "$green" \
+    --percent-color-yellow "$yellow" \
+    --percent-color-red "$red" \
+    "$@"

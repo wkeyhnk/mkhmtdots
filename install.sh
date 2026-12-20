@@ -155,6 +155,13 @@ if [[ "$INSTALL_P10K" -eq 1 && -f "${SCRIPT_DIR}/.p10k.zsh" ]]; then
   copy_with_backup "${SCRIPT_DIR}/.p10k.zsh" "${HOME}/.p10k.zsh" ".p10k.zsh"
 fi
 
+# Colour the plain fastfetch with the current pywal palette.
+if [[ -f "${SCRIPT_DIR}/scripts/fastfetch" ]]; then
+  mkdir -p "${HOME}/.local/bin"
+  install -m 755 "${SCRIPT_DIR}/scripts/fastfetch" "${HOME}/.local/bin/fastfetch"
+  log "Installed .local/bin/fastfetch"
+fi
+
 # Detect this machine's GPU, encoders, monitors and temperature sensors and
 # generate the runtime Hyprland configs before any theme steps run.
 DETECT_HARDWARE_SCRIPT="${TARGET_CONFIG_DIR}/hypr/scripts/detect-hardware.sh"

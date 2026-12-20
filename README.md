@@ -26,19 +26,19 @@ Shell — bash.
 
 ## Автоопределение оборудования
 
-`.config/hypr/scripts/detect-hardware.sh` запускается установщиком и определяет GPU, драйвер, render-node, VAAPI-кодеки, мониторы и датчики температуры. Результат пишется в runtime-файлы:
+`.config/hypr/scripts/detect-hardware.sh` запускается установщиком, определяет GPU, драйвер, render-node, VAAPI-кодеки, мониторы и датчики температуры и сам подставляет нужные переменные окружения и параметры в runtime-конфиги:
 
 - `.config/hypr/configs/hardware.generated.lua`
 - `.config/hypr/configs/monitors.generated.lua`
 - `.config/hypr/scripts/hardware.env`
 
-Пример для AMD RX 6600 XT: драйвер `radeonsi`, Vulkan RADV, `/dev/dri/renderD128`, VAAPI-кодеки. При смене железа перезапусти скрипт вручную. Сгенерированные файлы в `.gitignore`.
+При смене железа перезапусти скрипт вручную. Сгенерированные файлы в `.gitignore`.
 
 ## Темизация: matugen и pywal
 
 matugen остаётся основным источником цветов для Quickshell, kitty, rofi, mako, Hyprland и nvim: цвета пересчитываются при смене обоев.
 
-pywal используется для Firefox (pywalfox) и Discord и вызывается безопасно:
+pywal используется для Firefox (pywalfox), Discord и fastfetch и вызывается безопасно:
 
 ```bash
 wal -i <источник> -n -s -t
@@ -46,6 +46,8 @@ pywalfox update   # после смены обоев
 ```
 
 `-n -s -t` не трогает X11-обои и настройки терминала. Для видео pywal получает кадр, извлечённый через `ffmpeg`. Discord: готовый `~/.cache/wal/discord.css` и цвета для модов; официальный клиент не модифицируется.
+
+`~/.local/bin/fastfetch` — обёртка для штатного fastfetch: при каждом запуске берёт цвета из `~/.cache/wal/colors.json` и передаёт их флагами, раскладка и логотип остаются дефолтными. Установщик кладёт её в `~/.local/bin`.
 
 ## Живые обои (LIVE)
 
