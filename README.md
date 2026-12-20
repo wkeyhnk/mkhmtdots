@@ -5,7 +5,7 @@ Hyprland-дотфайлы для `~/.config`: оболочка на Quickshell, 
 ## Установка
 
 ```bash
-git clone https://github.com/powerdas18-hash/mkhmtdots
+git clone https://github.com/wkeyhnk/mkhmtdots
 cd mkhmtdots
 ./install.sh
 ```
