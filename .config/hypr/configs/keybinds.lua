@@ -6,6 +6,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind(mainMod .. " + W", hl.dsp.global("quickshell:wallpaper"))
+hl.bind(mainMod .. " + B", hl.dsp.global("quickshell:barCycle"))
 hl.bind(mainMod .. " + M", hl.dsp.exit())
 
 -- Windows and layout

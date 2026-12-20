@@ -71,6 +71,7 @@ pywalfox update   # после смены обоев
 | `Super+E` | thunar |
 | `Super+P` | hyprshot `-m region` |
 | `Super+W` | пикер обоев (обычные и LIVE) |
+| `Super+B` | переключить положение бара по кругу |
 | `Super+M` | выход из Hyprland |
 | `Super+J` | togglesplit |
 | `Super+стрелки` | фокус |
